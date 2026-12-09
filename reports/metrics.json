@@ -1,0 +1,174 @@
+{
+  "dataset": {
+    "source": "UCI SMS Spam Collection",
+    "url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "raw_summary": {
+      "total_records": 5572,
+      "columns": [
+        "label",
+        "message"
+      ],
+      "missing_values": {
+        "label": 0,
+        "message": 0
+      },
+      "empty_messages": 0,
+      "duplicate_records": 403,
+      "label_counts": {
+        "ham": 4825,
+        "spam": 747
+      },
+      "label_percentages": {
+        "ham": 86.59,
+        "spam": 13.41
+      }
+    },
+    "cleaning_stats": {
+      "initial_records": 5572,
+      "removed_missing_or_empty": 0,
+      "removed_duplicates": 403,
+      "final_records": 5169
+    },
+    "clean_summary": {
+      "total_records": 5169,
+      "columns": [
+        "label",
+        "message"
+      ],
+      "missing_values": {
+        "label": 0,
+        "message": 0
+      },
+      "empty_messages": 0,
+      "duplicate_records": 0,
+      "label_counts": {
+        "ham": 4516,
+        "spam": 653
+      },
+      "label_percentages": {
+        "ham": 87.37,
+        "spam": 12.63
+      }
+    },
+    "length_stats": {
+      "ham": {
+        "avg_char_length": 70.91,
+        "median_char_length": 53.0,
+        "avg_word_count": 14.24
+      },
+      "spam": {
+        "avg_char_length": 137.7,
+        "median_char_length": 148.0,
+        "avg_word_count": 23.74
+      }
+    }
+  },
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42,
+    "train_records": 4135,
+    "test_records": 1034,
+    "train_label_counts": {
+      "ham": 3613,
+      "spam": 522
+    },
+    "test_label_counts": {
+      "ham": 903,
+      "spam": 131
+    }
+  },
+  "cv_preprocessing_ngram_experiments": [
+    {
+      "configuration": "Word (1,2), keep stopwords, no lemmatization",
+      "nb_cv_spam_f1_mean": 0.9331,
+      "lr_cv_spam_f1_mean": 0.9384
+    },
+    {
+      "configuration": "Word (1,2), remove stopwords, no lemmatization",
+      "nb_cv_spam_f1_mean": 0.9216,
+      "lr_cv_spam_f1_mean": 0.9218
+    },
+    {
+      "configuration": "Word (1,2), remove stopwords + lemmatization",
+      "nb_cv_spam_f1_mean": 0.9149,
+      "lr_cv_spam_f1_mean": 0.9174
+    },
+    {
+      "configuration": "Word (1,1) unigrams only, keep stopwords",
+      "nb_cv_spam_f1_mean": 0.9257,
+      "lr_cv_spam_f1_mean": 0.9238
+    },
+    {
+      "configuration": "Char_wb (3,5) character n-grams",
+      "nb_cv_spam_f1_mean": 0.9433,
+      "lr_cv_spam_f1_mean": 0.9551
+    }
+  ],
+  "models": [
+    {
+      "model_name": "Multinomial Naive Bayes",
+      "accuracy": 0.9865,
+      "spam_precision": 0.9535,
+      "spam_recall": 0.9389,
+      "spam_f1": 0.9462,
+      "ham_precision": 0.9912,
+      "ham_recall": 0.9934,
+      "ham_f1": 0.9923,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "spam"
+        ],
+        "matrix": [
+          [
+            897,
+            6
+          ],
+          [
+            8,
+            123
+          ]
+        ],
+        "tn_ham_as_ham": 897,
+        "fp_ham_as_spam": 6,
+        "fn_spam_as_ham": 8,
+        "tp_spam_as_spam": 123
+      },
+      "classification_report": "              precision    recall  f1-score   support\n\n         ham     0.9912    0.9934    0.9923       903\n        spam     0.9535    0.9389    0.9462       131\n\n    accuracy                         0.9865      1034\n   macro avg     0.9723    0.9661    0.9692      1034\nweighted avg     0.9864    0.9865    0.9864      1034\n"
+    },
+    {
+      "model_name": "Logistic Regression",
+      "accuracy": 0.9845,
+      "spam_precision": 0.9389,
+      "spam_recall": 0.9389,
+      "spam_f1": 0.9389,
+      "ham_precision": 0.9911,
+      "ham_recall": 0.9911,
+      "ham_f1": 0.9911,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "spam"
+        ],
+        "matrix": [
+          [
+            895,
+            8
+          ],
+          [
+            8,
+            123
+          ]
+        ],
+        "tn_ham_as_ham": 895,
+        "fp_ham_as_spam": 8,
+        "fn_spam_as_ham": 8,
+        "tp_spam_as_spam": 123
+      },
+      "classification_report": "              precision    recall  f1-score   support\n\n         ham     0.9911    0.9911    0.9911       903\n        spam     0.9389    0.9389    0.9389       131\n\n    accuracy                         0.9845      1034\n   macro avg     0.9650    0.9650    0.9650      1034\nweighted avg     0.9845    0.9845    0.9845      1034\n"
+    }
+  ],
+  "selection_criterion": "Spam-class F1-score",
+  "best_model": "Multinomial Naive Bayes"
+}

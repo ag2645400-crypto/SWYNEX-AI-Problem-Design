@@ -1,0 +1,34 @@
+SMS SPAM DETECTION - MODEL EVALUATION REPORT
+============================================================
+Dataset: UCI SMS Spam Collection (Cleaned: 5169 records)
+Train / Test Split: 4135 train / 1034 test (Stratified 80:20, seed=42)
+Selection Metric: Spam-class F1-score
+Selected Best Model: Multinomial Naive Bayes (Spam F1 = 0.9462)
+
+MODEL COMPARISON TABLE
+------------------------------------------------------------
+Model                       Accuracy  Precision   Recall   Spam F1
+Multinomial Naive Bayes       0.9865     0.9535   0.9389    0.9462
+Logistic Regression           0.9845     0.9389   0.9389    0.9389
+
+--- Multinomial Naive Bayes ---
+precision    recall  f1-score   support
+
+         ham     0.9912    0.9934    0.9923       903
+        spam     0.9535    0.9389    0.9462       131
+
+    accuracy                         0.9865      1034
+   macro avg     0.9723    0.9661    0.9692      1034
+weighted avg     0.9864    0.9865    0.9864      1034
+Confusion Matrix Counts -> TN (Ham->Ham): 897, FP (Ham->Spam): 6, FN (Spam->Ham): 8, TP (Spam->Spam): 123
+
+--- Logistic Regression ---
+precision    recall  f1-score   support
+
+         ham     0.9911    0.9911    0.9911       903
+        spam     0.9389    0.9389    0.9389       131
+
+    accuracy                         0.9845      1034
+   macro avg     0.9650    0.9650    0.9650      1034
+weighted avg     0.9845    0.9845    0.9845      1034
+Confusion Matrix Counts -> TN (Ham->Ham): 895, FP (Ham->Spam): 8, FN (Spam->Ham): 8, TP (Spam->Spam): 123
